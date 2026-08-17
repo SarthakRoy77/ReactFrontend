@@ -102,3 +102,9 @@ body {
     margin-top: -20px;
   }
 }
+
+.Card {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #67a8e8;
+  font-size: 2rem
+}
