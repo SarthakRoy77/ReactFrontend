@@ -13,7 +13,7 @@ function FetchExercises() {
             try {
                 const response = await fetch(apiUrl);
                 if (!response.ok) {
-                    throw new Error(`HTTP error! Status: ${response.status}`);
+                    console.error(`HTTP error! Status: ${response.status}`);
                 }
                 const data = await response.json();
                 // 2. Save data to state to trigger a re-render

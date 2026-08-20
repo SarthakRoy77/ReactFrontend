@@ -1,0 +1,231 @@
+/* Core Variables & Dark Theme Config */
+:root {
+    --bg-primary: #0f172a;
+    --bg-surface: #1e293b;
+    --accent-gradient: linear-gradient(135deg, #38ef7d, #11998e);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* App Main Container Grid Layout */
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+/* --- Hero Layout Components --- */
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h6 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 0;
+    margin-bottom: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+/* --- Search Bar Container Layout & Transitions --- */
+.search-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4.5rem;
+    width: 100%;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    width: 100%;
+    padding: 1.1rem 1.5rem 1.1rem 3.5rem;
+    font-size: 1rem;
+    background-color: var(--bg-surface);
+    border: 2px solid rgba(255, 255, 255, 0.03);
+    border-radius: 50px;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.search-input:focus {
+    border-color: #38ef7d;
+    box-shadow: 0 0 20px rgba(56, 239, 125, 0.25);
+    background-color: #243249;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.65;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1.35rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.clear-button {
+    position: absolute;
+    right: 1.35rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.clear-button:hover {
+    color: var(--text-main);
+    transform: scale(1.1);
+}
+
+.clear-button svg {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+/* --- Exercise Section Components --- */
+.exercise-section {
+    margin-top: 1rem;
+}
+
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    position: relative;
+    display: inline-block;
+    letter-spacing: -0.01em;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 45px;
+    height: 4px;
+    background: var(--accent-gradient);
+    border-radius: 4px;
+}
+
+/* Dynamic CSS Responsive Card Grid */
+.exercise-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    padding: 0;
+    list-style-position: inside;
+}
+
+/* Individual Premium Cards */
+.exercise-card {
+    background-color: var(--bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+}
+
+.exercise-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(56, 239, 125, 0.35);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 0 15px rgba(56, 239, 125, 0.1);
+}
+
+/* Ol Roman Numeral List Marker Color Theme Overrides */
+.exercise-list::marker,
+.exercise-card::marker {
+    color: #38ef7d;
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.exercise-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-left: 0.6rem;
+    vertical-align: middle;
+}
+
+.exercise-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin: 1.1rem 0 0 0;
+}
+
+/* --- Pipeline Network State Feedbacks --- */
+.loading {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    padding: 4rem;
+    font-weight: 500;
+    animation: pulse 1.6s infinite ease-in-out;
+}
+
+.no-results {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    padding: 5rem 2rem;
+    background-color: var(--bg-surface);
+    border: 2px dashed rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Screen Size Adaptive Media Breakpoints */
+@media (max-width: 768px) {
+    h1 { font-size: 2.25rem; }
+    h6 { font-size: 1rem; margin-bottom: 2.5rem; }
+    .search-container { margin-bottom: 3rem; }
+    .exercise-list { grid-template-columns: 1fr; gap: 1.5rem; }
+    .app-container { padding: 1.5rem 1rem; }
+}
